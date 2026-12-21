@@ -51,6 +51,12 @@ app.get("/api/foods", (req, res) => {
   res.json(results.slice(0, 50));
 });
 
+// React routes such as /auth: send index.html for any other GET request
+// (must stay after the API routes)
+app.get(/.*/, (req, res) => {
+  res.sendFile(path.join(frontendPath, "index.html"));
+});
+
 // ==== INIT ====
 
 async function init() {
